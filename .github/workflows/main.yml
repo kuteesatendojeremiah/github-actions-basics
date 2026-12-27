@@ -1,9 +1,25 @@
-name: First Workflow
+name: Node.js CI
+
 on: push
+
 jobs:
-  first-job:
+  test:
     runs-on: ubuntu-latest
 
     steps:
       - name: Print greeting
         run: echo "Hello jeremiah"
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run tests
+        run: npm test
